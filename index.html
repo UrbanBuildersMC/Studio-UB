@@ -19,7 +19,7 @@
             font-family: sans-serif;
         }
 
-        /* Fondo en movimiento (Segunda imagen con máxima calidad y nitidez) */
+        /* Fondo en movimiento (Segunda imagen) */
         .bg-container {
             position: fixed;
             top: -5%;
@@ -34,313 +34,252 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
-            object-position: center 45%; /* Sube ligeramente la escena para dejar espacio abajo de la flechita */
-            filter: brightness(0.95) contrast(1.18) saturate(1.22);
-            image-rendering: -webkit-optimize-contrast;
-            image-rendering: crisp-edges;
-            animation: kenBurns 18s ease-in-out infinite alternate;
-            transition: transform 0.2s ease-out;
+            object-position: center bottom; /* Asegura que el texto "MUY PRONTO DISPONIBLE" se mantenga abajo */
+            filter: brightness(0.65) contrast(1.1) blur(1px);
+            animation: kenBurns 20s ease-in-out infinite alternate;
         }
 
-        /* Viñeta inferior para que el logo resalte perfectamente debajo de la flecha */
+        /* Capa de oscurecimiento sutil para resaltar el logo y evitar que los textos compitan */
         .bg-overlay {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            background: linear-gradient(
-                to bottom,
-                rgba(0, 0, 0, 0.08) 0%,
-                rgba(0, 0, 0, 0.05) 55%,
-                rgba(5, 5, 12, 0.88) 88%,
-                rgba(3, 3, 8, 0.98) 100%
-            );
+            background: radial-gradient(circle at center, rgba(10, 10, 20, 0.25) 0%, rgba(5, 5, 10, 0.85) 100%);
             z-index: 2;
-            pointer-events: none;
         }
 
-        /* Contenedor principal: logo pegado lo más abajo posible */
+        /* Contenedor principal centrado */
         .center-stage {
             position: relative;
-            z-index: 4;
+            z-index: 3;
             width: 100%;
             height: 100%;
             display: flex;
             justify-content: center;
-            align-items: flex-end;
-            padding-bottom: 0; /* Máximo descenso posible en pantalla */
+            align-items: flex-start; /* Lo subimos un poco para que NO choque con el texto del fondo */
+            padding-top: 10vh;
             perspective: 1200px;
         }
 
-        /* Contenedor del logo con efectos 3D y flotación */
+        /* Contenedor del logo con efectos 3D y brillo */
         .logo-wrapper {
             position: relative;
             display: flex;
             justify-content: center;
             align-items: center;
             transform-style: preserve-3d;
-            margin-bottom: -18px; /* Baja el logo aún más (aprovechando el margen transparente inferior de la imagen) */
-            animation: float3D 5s ease-in-out infinite;
-            transition: transform 0.15s ease-out;
+            animation: float3D 6s ease-in-out infinite;
         }
 
-        /* Anillos de energía / ondas expansivas detrás del logo */
-        .energy-ring {
-            position: absolute;
-            width: 320px;
-            height: 75px;
-            border: 2px solid rgba(255, 165, 0, 0.6);
-            border-radius: 50%;
-            z-index: -2;
-            animation: pulseRing 3s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
-            pointer-events: none;
-        }
-
-        .energy-ring:nth-child(2) {
-            animation-delay: 1.5s;
-        }
-
-        /* Aura de energía intensa detrás del logo */
+        /* Aura de energía detrás del logo */
         .logo-glow {
             position: absolute;
-            width: 120%;
-            height: 130%;
-            background: radial-gradient(ellipse at center, rgba(255, 140, 0, 0.75) 0%, rgba(255, 69, 0, 0.28) 45%, transparent 72%);
-            filter: blur(40px);
+            width: 110%;
+            height: 110%;
+            background: radial-gradient(circle, rgba(255, 140, 0, 0.6) 0%, rgba(255, 69, 0, 0.2) 40%, transparent 70%);
+            filter: blur(45px);
             z-index: -1;
-            animation: pulseGlow 2.5s ease-in-out infinite alternate;
+            animation: pulseGlow 3s ease-in-out infinite alternate;
         }
 
         /* Imagen del logo (Primera imagen) */
         .logo-img {
-            max-width: 78vw;
-            width: 480px; /* Tamaño ideal para encajar justo debajo de la flecha sin invadirla */
+            max-width: 85vw;
+            width: 680px;
             height: auto;
-            display: block;
-            filter: drop-shadow(0 0 20px rgba(255, 150, 0, 0.95))
-                    drop-shadow(0 0 45px rgba(255, 80, 0, 0.65))
-                    contrast(1.08);
-            animation: powerEntrance 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards,
-                       energyFlicker 3.5s infinite 1.5s;
-            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), filter 0.3s ease;
+            filter: drop-shadow(0 0 18px rgba(255, 150, 0, 0.85))
+                    drop-shadow(0 0 40px rgba(255, 90, 0, 0.5));
+            animation: powerEntrance 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards,
+                       energyFlicker 4s infinite 2s;
+            transition: transform 0.3s ease, filter 0.3s ease;
             cursor: pointer;
         }
 
         .logo-img:hover {
-            transform: scale(1.08) translateZ(50px);
-            filter: drop-shadow(0 0 35px rgba(255, 200, 0, 1))
-                    drop-shadow(0 0 75px rgba(255, 80, 0, 1))
-                    brightness(1.18);
+            transform: scale(1.06) translateZ(40px);
+            filter: drop-shadow(0 0 30px rgba(255, 180, 0, 1))
+                    drop-shadow(0 0 65px rgba(255, 80, 0, 0.9))
+                    brightness(1.15);
         }
 
-        /* Destello de luz láser que cruza el logo */
+        /* Destello de luz que cruza el logo */
         .shine-sweep {
             position: absolute;
             top: 0;
             left: -100%;
-            width: 45%;
+            width: 50%;
             height: 100%;
             background: linear-gradient(
-                115deg,
+                120deg,
                 transparent 0%,
-                rgba(255, 255, 255, 0.08) 35%,
-                rgba(255, 230, 130, 0.65) 50%,
-                rgba(255, 255, 255, 0.08) 65%,
+                rgba(255, 255, 255, 0.05) 35%,
+                rgba(255, 220, 120, 0.45) 50%,
+                rgba(255, 255, 255, 0.05) 65%,
                 transparent 100%
             );
             transform: skewX(-25deg);
             pointer-events: none;
-            animation: sweep 4s ease-in-out infinite;
+            animation: sweep 5s ease-in-out infinite;
             mix-blend-mode: overlay;
         }
 
-        /* Canvas para partículas de fuego y energía */
+        /* Canvas para partículas de fuego/energía */
         #particles {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            z-index: 3;
-            pointer-events: none;
-        }
-
-        /* Rayos de luz giratorios */
-        .light-rays {
-            position: fixed;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: conic-gradient(
-                from 0deg at 50% 45%,
-                transparent 0deg,
-                rgba(255, 190, 60, 0.06) 15deg,
-                transparent 30deg,
-                rgba(255, 190, 60, 0.04) 90deg,
-                transparent 120deg,
-                rgba(255, 140, 0, 0.06) 200deg,
-                transparent 230deg
-            );
             z-index: 2;
             pointer-events: none;
-            animation: rotateRays 30s linear infinite;
-            mix-blend-mode: screen;
         }
 
         /* Animaciones Keyframes */
         @keyframes kenBurns {
-            0% { transform: scale(1) translate(0, 0); }
-            50% { transform: scale(1.07) translate(-1%, -0.8%); }
-            100% { transform: scale(1.03) translate(1%, 0.8%); }
-        }
-
-        @keyframes rotateRays {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
+            0% {
+                transform: scale(1) translate(0, 0);
+            }
+            50% {
+                transform: scale(1.08) translate(-1.5%, -1%);
+            }
+            100% {
+                transform: scale(1.04) translate(1.5%, 1%);
+            }
         }
 
         @keyframes float3D {
-            0%, 100% { transform: translateY(0px) rotateX(0deg) rotateY(0deg); }
-            25% { transform: translateY(-6px) rotateX(4deg) rotateY(-4deg); }
-            50% { transform: translateY(-2px) rotateX(-2deg) rotateY(4deg); }
-            75% { transform: translateY(-8px) rotateX(3deg) rotateY(2deg); }
+            0%, 100% {
+                transform: translateY(0px) rotateX(0deg) rotateY(0deg);
+            }
+            25% {
+                transform: translateY(-12px) rotateX(4deg) rotateY(-4deg);
+            }
+            50% {
+                transform: translateY(-4px) rotateX(-2deg) rotateY(4deg);
+            }
+            75% {
+                transform: translateY(-14px) rotateX(3deg) rotateY(2deg);
+            }
         }
 
         @keyframes pulseGlow {
-            0% { transform: scale(0.85); opacity: 0.6; }
-            100% { transform: scale(1.25); opacity: 1; }
-        }
-
-        @keyframes pulseRing {
             0% {
-                transform: scale(0.7);
-                opacity: 0.9;
-                border-width: 3px;
+                transform: scale(0.9);
+                opacity: 0.55;
             }
             100% {
-                transform: scale(2.4);
-                opacity: 0;
-                border-width: 1px;
+                transform: scale(1.2);
+                opacity: 1;
             }
         }
 
         @keyframes powerEntrance {
             0% {
                 opacity: 0;
-                transform: scale(2.4) translateY(80px) translateZ(300px);
+                transform: scale(2.2) translateZ(300px);
                 filter: blur(20px) brightness(3);
             }
-            65% {
+            60% {
                 opacity: 1;
-                transform: scale(0.95) translateY(-6px) translateZ(0);
-                filter: blur(0px) brightness(1.6);
+                transform: scale(0.95) translateZ(0);
+                filter: blur(0px) brightness(1.5);
             }
-            82% {
-                transform: scale(1.04) translateY(0);
+            80% {
+                transform: scale(1.03);
             }
             100% {
                 opacity: 1;
-                transform: scale(1) translateY(0);
-                filter: drop-shadow(0 0 20px rgba(255, 150, 0, 0.95))
-                        drop-shadow(0 0 45px rgba(255, 80, 0, 0.65));
+                transform: scale(1);
+                filter: drop-shadow(0 0 18px rgba(255, 150, 0, 0.85))
+                        drop-shadow(0 0 40px rgba(255, 90, 0, 0.5));
             }
         }
 
         @keyframes energyFlicker {
-            0%, 94%, 100% {
-                filter: drop-shadow(0 0 20px rgba(255, 150, 0, 0.95))
-                        drop-shadow(0 0 45px rgba(255, 80, 0, 0.65))
+            0%, 96%, 100% {
+                filter: drop-shadow(0 0 18px rgba(255, 150, 0, 0.85))
+                        drop-shadow(0 0 40px rgba(255, 90, 0, 0.5))
                         brightness(1);
             }
-            95% {
-                filter: drop-shadow(0 0 40px rgba(255, 220, 0, 1))
-                        drop-shadow(0 0 80px rgba(255, 100, 0, 1))
-                        brightness(1.35);
-            }
-            96.5% {
-                filter: drop-shadow(0 0 14px rgba(255, 120, 0, 0.7))
-                        brightness(0.92);
+            97% {
+                filter: drop-shadow(0 0 35px rgba(255, 220, 0, 1))
+                        drop-shadow(0 0 70px rgba(255, 100, 0, 0.9))
+                        brightness(1.3);
             }
             98% {
-                filter: drop-shadow(0 0 45px rgba(255, 210, 0, 1))
-                        brightness(1.3);
+                filter: drop-shadow(0 0 12px rgba(255, 120, 0, 0.6))
+                        brightness(0.9);
+            }
+            99% {
+                filter: drop-shadow(0 0 40px rgba(255, 200, 0, 1))
+                        brightness(1.25);
             }
         }
 
         @keyframes sweep {
-            0%, 55% { left: -100%; }
-            100% { left: 220%; }
+            0%, 60% {
+                left: -100%;
+            }
+            100% {
+                left: 200%;
+            }
         }
 
-        /* Responsivo para móviles */
+        /* Ajustes responsivos para pantallas más pequeñas */
         @media (max-width: 768px) {
-            .logo-wrapper {
-                margin-bottom: -10px;
+            .center-stage {
+                padding-top: 14vh;
             }
             .logo-img {
-                width: 82vw;
-            }
-            .energy-ring {
-                width: 220px;
-                height: 55px;
+                width: 90vw;
             }
         }
     </style>
 </head>
 <body>
 
-    <!-- Fondo en movimiento y alta nitidez -->
+    <!-- Fondo en movimiento -->
     <div class="bg-container">
-        <img src="image_82a03b.png" alt="Muy Pronto Disponible" class="bg-image" id="bgImage">
+        <img src="image_82a03b.png" alt="Fondo UrbanBuilders" class="bg-image" id="bgImage">
     </div>
-    <div class="light-rays"></div>
     <div class="bg-overlay"></div>
 
     <!-- Partículas flotantes -->
     <canvas id="particles"></canvas>
 
-    <!-- Logo de UrbanBuilders justo debajo de la flecha -->
+    <!-- Centro con el logo -->
     <div class="center-stage" id="stage">
         <div class="logo-wrapper" id="logoWrapper">
-            <div class="energy-ring"></div>
-            <div class="energy-ring"></div>
             <div class="logo-glow"></div>
-            <img src="quality_restoration_20261228194141218.png" alt="UrbanBuilders Render Studio" class="logo-img" id="logoImg">
+            <img src="quality_restoration_20261228194141218.png" alt="UrbanBuilders Render Studio" class="logo-img">
             <div class="shine-sweep"></div>
         </div>
     </div>
 
     <script>
-        // Efecto Parallax 3D interactivo
+        // Efecto Parallax 3D interactivo con el movimiento del ratón
+        const stage = document.getElementById('stage');
         const logoWrapper = document.getElementById('logoWrapper');
         const bgImage = document.getElementById('bgImage');
 
         document.addEventListener('mousemove', (e) => {
-            const x = (window.innerWidth / 2 - e.pageX) / 28;
-            const y = (window.innerHeight / 2 - e.pageY) / 28;
+            const x = (window.innerWidth / 2 - e.pageX) / 25;
+            const y = (window.innerHeight / 2 - e.pageY) / 25;
 
             logoWrapper.style.transform = `rotateY(${-x}deg) rotateX(${y}deg)`;
-            bgImage.style.transform = `scale(1.07) translate(${x * 0.5}px, ${y * 0.5}px)`;
+            bgImage.style.transform = `scale(1.08) translate(${x * 0.6}px, ${y * 0.6}px)`;
         });
 
-        // Explosión de chispas al hacer clic en el logo
-        const logoImg = document.getElementById('logoImg');
-        logoImg.addEventListener('click', (e) => {
-            for (let i = 0; i < 25; i++) {
-                particlesArray.push(new Particle(e.clientX, e.clientY, true));
-            }
-        });
-
-        // Sistema de partículas de fuego/energía
+        // Sistema de partículas de chispas doradas/naranjas
         const canvas = document.getElementById('particles');
         const ctx = canvas.getContext('2d');
         canvas.width = window.innerWidth;
         canvas.height = window.innerHeight;
 
         const particlesArray = [];
-        const numberOfParticles = 95;
+        const numberOfParticles = 75;
 
         window.addEventListener('resize', () => {
             canvas.width = window.innerWidth;
@@ -348,35 +287,31 @@
         });
 
         class Particle {
-            constructor(x = null, y = null, isBurst = false) {
-                this.isBurst = isBurst;
-                this.reset(x, y);
+            constructor() {
+                this.reset();
             }
-            reset(x = null, y = null) {
-                this.x = x !== null ? x : Math.random() * canvas.width;
-                this.y = y !== null ? y : canvas.height + Math.random() * 80;
-                this.size = this.isBurst ? Math.random() * 4.5 + 1.5 : Math.random() * 3.5 + 0.8;
-                this.speedY = this.isBurst ? (Math.random() - 0.5) * 8 : Math.random() * 2.2 + 0.7;
-                this.speedX = this.isBurst ? (Math.random() - 0.5) * 8 : (Math.random() - 0.5) * 1.4;
-                this.opacity = Math.random() * 0.85 + 0.15;
-                this.decay = this.isBurst ? 0.025 : 0.0022;
-                this.color = Math.random() > 0.35 ? '255, 165, 0' : '255, 225, 90';
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = canvas.height + Math.random() * 100;
+                this.size = Math.random() * 3.5 + 1;
+                this.speedY = Math.random() * 1.8 + 0.6;
+                this.speedX = (Math.random() - 0.5) * 1.2;
+                this.opacity = Math.random() * 0.8 + 0.2;
+                this.color = Math.random() > 0.4 ? '255, 165, 0' : '255, 220, 80';
             }
             update() {
                 this.y -= this.speedY;
                 this.x += this.speedX;
-                this.opacity -= this.decay;
-                if (this.opacity <= 0 || (!this.isBurst && this.y < -15)) {
-                    if (this.isBurst) return false;
+                this.opacity -= 0.0025;
+                if (this.y < -10 || this.opacity <= 0) {
                     this.reset();
                 }
-                return true;
             }
             draw() {
                 ctx.beginPath();
                 ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
                 ctx.fillStyle = `rgba(${this.color}, ${this.opacity})`;
-                ctx.shadowBlur = 14;
+                ctx.shadowBlur = 12;
                 ctx.shadowColor = `rgba(${this.color}, 1)`;
                 ctx.fill();
             }
@@ -388,13 +323,9 @@
 
         function animateParticles() {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
-            for (let i = particlesArray.length - 1; i >= 0; i--) {
-                const alive = particlesArray[i].update();
-                if (!alive) {
-                    particlesArray.splice(i, 1);
-                } else {
-                    particlesArray[i].draw();
-                }
+            for (let i = 0; i < particlesArray.length; i++) {
+                particlesArray[i].update();
+                particlesArray[i].draw();
             }
             requestAnimationFrame(animateParticles);
         }
