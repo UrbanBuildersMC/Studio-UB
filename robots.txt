@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://render.urbanbuilder.net/sitemap.xml
